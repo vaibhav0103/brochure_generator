@@ -1,0 +1,36 @@
+[project]
+name = "brochure-generator"
+version = "1.0.0"
+description = "AI-powered company brochure generator from website content (Gemini)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.25.0",
+    "beautifulsoup4>=4.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "responses>=0.25.0",
+]
+
+[project.scripts]
+brochure-gen = "brochure_generator.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brochure_generator"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/brochure_generator", "tests", "README.md", "LICENSE", ".env.example"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
